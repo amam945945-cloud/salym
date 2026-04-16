@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مخطط الميزانية الذكي | مسلم</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #001f3f;
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 350px;
+            text-align: center;
+            border: 2px solid #d4af37;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        h2 { color: #d4af37; margin-bottom: 20px; }
+        input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            margin-bottom: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+        .result-item {
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            border-right: 5px solid #d4af37;
+        }
+        .label { font-weight: bold; }
+        .value { color: #d4af37; font-weight: bold; }
+        button {
+            background-color: #d4af37;
+            color: #001f3f;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 85%;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>مخطط الميزانية 📊</h2>
+    <p>أدخل دخلك الشهري (ريال):</p>
+    <input type="number" id="income" placeholder="مثلاً: 5000" oninput="calculateBudget()">
+
+    <div id="results">
+        <div class="result-item">
+            <span class="label">أساسيات (50%):</span>
+            <span class="value" id="needs">0</span>
+        </div>
+        <div class="result-item">
+            <span class="label">كماليات (30%):</span>
+            <span class="value" id="wants">0</span>
+        </div>
+        <div class="result-item">
+            <span class="label">ادخار (20%):</span>
+            <span class="value" id="savings">0</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    function calculateBudget() {
+        let income = document.getElementById('income').value;
+        if (income > 0) {
+            document.getElementById('needs').innerText = (income * 0.50).toFixed(2) + " ر.س";
+            document.getElementById('wants').innerText = (income * 0.30).toFixed(2) + " ر.س";
+            document.getElementById('savings').innerText = (income * 0.20).toFixed(2) + " ر.س";
+        } else {
+            document.getElementById('needs').innerText = "0";
+            document.getElementById('wants').innerText = "0";
+            document.getElementById('savings').innerText = "0";
+        }
+    }
+</script>
+
+</body>
+</html>
